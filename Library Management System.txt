@@ -1,0 +1,95 @@
+
+
+library = []
+
+while True:
+    print("\n===== LIBRARY MANAGEMENT SYSTEM =====")
+    print("1. Add Book")
+    print("2. View Books")
+    print("3. Search Book")
+    print("4. Issue Book")
+    print("5. Return Book")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        book_id = input("Enter Book ID: ")
+        title = input("Enter Book Title: ")
+        author = input("Enter Author Name: ")
+
+
+        book_info = (title, author)
+
+
+        book = {
+            "id": book_id,
+            "info": book_info,
+            "status": "Available"
+        }
+
+
+        library.append(book)
+        print("Book added successfully!")
+
+    elif choice == "2":
+        if len(library) == 0:
+            print("No books in library.")
+        else:
+            print("\nLibrary Books:")
+            for book in library:
+                print(f"ID: {book['id']}, "
+                      f"Title: {book['info'][0]}, "
+                      f"Author: {book['info'][1]}, "
+                      f"Status: {book['status']}")
+
+    elif choice == "3":
+        search_id = input("Enter Book ID to search: ")
+        found = False
+
+        for book in library:
+            if book["id"] == search_id:
+                print(f"Book Found!")
+                print(f"Title: {book['info'][0]}")
+                print(f"Author: {book['info'][1]}")
+                print(f"Status: {book['status']}")
+                found = True
+                break
+
+        if not found:
+            print("Book not found!")
+
+    elif choice == "4":
+        issue_id = input("Enter Book ID to issue: ")
+
+        for book in library:
+            if book["id"] == issue_id:
+                if book["status"] == "Available":
+                    book["status"] = "Issued"
+                    print("Book issued successfully!")
+                else:
+                    print("Book already issued!")
+                break
+        else:
+            print("Book not found!")
+
+    elif choice == "5":
+        return_id = input("Enter Book ID to return: ")
+
+        for book in library:
+            if book["id"] == return_id:
+                if book["status"] == "Issued":
+                    book["status"] = "Available"
+                    print("Book returned successfully!")
+                else:
+                    print("Book is already available!")
+                break
+        else:
+            print("Book not found!")
+
+    elif choice == "6":
+        print("Exiting Library Management System...")
+        break
+
+    else:
+        print("Invalid choice! Try again.")
